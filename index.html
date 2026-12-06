@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untold Archive — Каталог болгарской литературы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-paper: #F8F7F4; --bg-surface: #FFFFFF; --bg-muted: #EFECE6;
+      --text-ink: #141413; --text-muted: #57534E;
+      --border-hairline: #E4E0D8; --accent-lapis: #1B365D;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background-color: var(--bg-paper); color: var(--text-ink);
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .site-header { border-bottom: 1px solid var(--border-hairline);
+      background: rgba(248, 247, 244, 0.94); position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(8px); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between;
+      gap: 24px; padding: 16px 0; }
+    .brand { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem;
+      font-weight: 700; color: var(--text-ink); text-decoration: none; white-space: nowrap; }
+    .header-stats { font-size: 0.8125rem; color: var(--text-muted);
+      font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .hero { padding: 56px 0 40px; border-bottom: 1px solid var(--border-hairline); }
+    .hero-kicker { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent-lapis); font-weight: 600; margin: 0 0 12px; }
+    .hero-title { font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.25rem, 4.5vw, 3.5rem); font-weight: 600; line-height: 1.08;
+      margin: 0 0 16px; max-width: 18ch; }
+    .hero-lead { font-size: 1.05rem; color: var(--text-muted); max-width: 66ch; margin: 0 0 28px; }
+    .toc-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; padding-top: 20px;
+      border-top: 1px solid var(--border-hairline); }
+    .toc-nav a { font-size: 0.875rem; font-weight: 500; color: var(--text-ink);
+      text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease; }
+    .toc-nav a:hover { color: var(--accent-lapis); border-bottom-color: var(--accent-lapis); }
+    .catalog-section { padding: 56px 0; border-bottom: 1px solid var(--border-hairline); }
+    .section-header { margin-bottom: 32px; max-width: 72ch; }
+    .section-kicker { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent-lapis); font-weight: 600; margin: 0 0 6px; }
+    .section-title { font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 600; margin: 0 0 10px; line-height: 1.15; }
+    .section-desc { margin: 0; color: var(--text-muted); font-size: 0.95rem; }
+    .authors-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 24px; align-items: start; }
+    .author-card { background: var(--bg-surface); border: 1px solid var(--border-hairline);
+      border-radius: 6px; padding: 24px; }
+    .author-header { display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 16px; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border-hairline); }
+    .author-name { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.45rem;
+      font-weight: 600; margin: 0 0 4px; line-height: 1.2; }
+    .author-role { margin: 0; font-size: 0.8125rem; color: var(--text-muted); }
+    .author-count { font-family: "JetBrains Mono", monospace; font-size: 0.75rem;
+      color: var(--text-muted); white-space: nowrap; }
+    .author-years, .tabular { font-family: "JetBrains Mono", monospace; font-size: 0.78rem;
+      color: var(--text-muted); font-variant-numeric: tabular-nums; }
+    .author-bio { margin: 0 0 18px; font-size: 0.875rem; color: var(--text-muted); }
+    .works-list { list-style: none; margin: 0; padding: 0; }
+    .work-item { padding: 12px 0; border-top: 1px solid var(--border-hairline); }
+    .work-item:target { background: rgba(27, 54, 93, 0.05); padding-left: 10px;
+      padding-right: 10px; margin-left: -10px; margin-right: -10px; }
+    .work-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+    .work-code { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--text-muted); }
+    .work-link { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.2rem;
+      font-weight: 600; color: var(--accent-lapis); text-decoration: none;
+      border-bottom: 1px solid rgba(27, 54, 93, 0.28); transition: border-color 0.15s ease; }
+    .work-link:hover { border-bottom-color: var(--accent-lapis); }
+    .work-meta { font-size: 0.78rem; color: var(--text-muted); margin-left: auto;
+      font-variant-numeric: tabular-nums; }
+    .work-summary { margin: 6px 0 0; font-size: 0.84rem; color: var(--text-muted); }
+    .site-footer { padding: 36px 0 48px; font-size: 0.84rem; color: var(--text-muted);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    @media (max-width: 640px) { .authors-grid { grid-template-columns: 1fr; }
+      .work-meta { margin-left: 0; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">Untold Archive</a>
+      <div class="header-stats">4 раздела · 14 писателей · 27 произведений</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <p class="hero-kicker">Литературный архив · Сводный указатель · BG</p>
+      <h1 class="hero-title">Каталог болгарской литературы</h1>
+      <p class="hero-lead">
+        Систематизированное собрание на русском языке в трёх уровнях: эпохи и разделы болгарской словесности от национального возрождения до классики XX века, великие писатели и их главные произведения.
+      </p>
+      <nav class="toc-nav" aria-label="Разделы каталога">
+        <a href="#bg-revival">Раздел I: Болгарское национальное возрождение</a>
+        <a href="#bg-silver-age">Раздел II: Серебряный век болгарской поэзии</a>
+        <a href="#bg-modernism">Раздел III: Модернизм, символизм и экспрессионизм</a>
+        <a href="#bg-prose">Раздел IV: Классическая проза XX века</a>
+      </nav>
+    </section>
+
+    <section class="catalog-section" id="bg-revival">
+      <div class="section-header">
+        <p class="section-kicker">Раздел I · 1762–1878 годы</p>
+        <h2 class="section-title">Болгарское национальное возрождение</h2>
+        <p class="section-desc">Первые возрожденческие трактаты, сатирическая проза, революционная поэзия и великий роман национального пробуждения — от Паисия Хилендарского до Ивана Вазова.</p>
+      </div>
+      <div class="authors-grid">
+
+        <article class="author-card" id="author-paisiy">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Паисий Хилендарский</h3>
+              <p class="author-role">Иеромонах Афонского Хилендарского монастыря, основоположник Болгарского возрождения · <span class="tabular">1722–1773</span></p>
+            </div>
+            <span class="author-count">1 произв.</span>
+          </header>
+          <p class="author-bio">Родился в Банско, был послушником в Рыльском монастыре, с 1745 года жил на Афоне. В 1762 году написал «Славяно-болгарскую историю» — первое возрожденческое произведение болгарской историографии, которое принято считать символическим началом Болгарского национального возрождения.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-paisiy-istoriya">
+              <div class="work-row">
+                <span class="work-code">BG-01.01</span>
+                <a class="work-link" href="./works/paisiy-istoriya.html">Славяно-болгарская история</a>
+                <span class="work-meta">1762 · Исторический трактат</span>
+              </div>
+              <p class="work-summary">Написана в 1762 году в Хилендарском и Зографском монастырях на Афоне; первая болгарская история, в которой автор призывает болгар знать своё происхождение, чтить свою историю и не стыдиться родного языка, — произведение принято считать началом Болгарского возрождения (опубликовано в 1844 году).</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-karavelov">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Любен Каравелов</h3>
+              <p class="author-role">Первый болгарский профессиональный писатель, публицист, деятель национально-освободительного движения · <span class="tabular">1834–1879</span></p>
+            </div>
+            <span class="author-count">1 произв.</span>
+          </header>
+          <p class="author-bio">Родился в Копривштице, учился в Пловдиве и вольнослушателем в Московском университете, жил в России, Сербии и Бухаресте. Издавал газеты «Свобода» (1869–1873) и «Независимост» (1873–1874) и журнал «Знание»; умер 21 января 1879 года в Русе от туберкулёза.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-karavelov-hadzhi-nicho">
+              <div class="work-row">
+                <span class="work-code">BG-01.02</span>
+                <a class="work-link" href="./works/karavelov-hadzhi-nicho.html">Хаджи Ничо</a>
+                <span class="work-meta">1870 · Повесть</span>
+              </div>
+              <p class="work-summary">Сатирическая повесть о прощелыге хаджи Ниче, который в българской эмиграции выдаёт себя за «благодетеля» и руководителя национального дела; прототипом героя послужил Христо Георгиев, руководитель Добродетельной дружины. Опубликована в газете «Свобода» и отдельной книгой в Бухаресте в 1870 году.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-botev">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Христо Ботев</h3>
+              <p class="author-role">Поэт и революционер, национальный герой Болгарии · <span class="tabular">1848–1876</span></p>
+            </div>
+            <span class="author-count">2 произв.</span>
+          </header>
+          <p class="author-bio">Родился 6 января 1848 года в Калофере в семье учителя Ботьо Петкова; публицист и редактор эмигрантских газет («Дума на българските емигранти», «Знаме», «Независимост»). В 1876 году возглавил чету, направившуюся на помощь Апрельскому восстанию, и погиб в боях на Врачанском Балкане.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-botev-na-proshchavane">
+              <div class="work-row">
+                <span class="work-code">BG-01.03</span>
+                <a class="work-link" href="./works/botev-na-proshchavane.html">На прощание</a>
+                <span class="work-meta">1868 · Стихотворение</span>
+              </div>
+              <p class="work-summary">Стихотворение-прощание юноши-повстанца с матерью, написанное в 1868 году, когда Ботев записался писарем в чету Желю войводы, готовившуюся перейти Дунай в Болгарию.</p>
+            </li>
+            <li class="work-item" id="work-botev-hadzhi-dimitar">
+              <div class="work-row">
+                <span class="work-code">BG-01.04</span>
+                <a class="work-link" href="./works/botev-hadzhi-dimitar.html">Хаджи Димитр</a>
+                <span class="work-meta">1873 · Стихотворение (баллада)</span>
+              </div>
+              <p class="work-summary">Баллада о смертельно раненом гайдуке Хаджи Димитре, умирающем на Балканском хребте, с знаменитым заключением «Той, кто падёт в битве за свободу, тот не умирает»; написана в 1873 году после гибели воеводы.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-vazov">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Иван Вазов</h3>
+              <p class="author-role">Народный поэт Болгарии, «патриарх болгарской литературы» · <span class="tabular">1850–1921</span></p>
+            </div>
+            <span class="author-count">3 произв.</span>
+          </header>
+          <p class="author-bio">Родился 27 июня 1850 года в Сопоте в семье купца; жил и печатался в Пловдиве, Софии и в годы эмиграции в Одессе. Автор романа «Под игото», трилогии «Под чужим небом» и цикла «Эпопея забытых»; в 1920 году получил звание народного поэта Болгарии.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-vazov-nemili-nedragi">
+              <div class="work-row">
+                <span class="work-code">BG-01.05</span>
+                <a class="work-link" href="./works/vazov-nemili-nedragi.html">Немили-недраги</a>
+                <span class="work-meta">1883 · Повесть</span>
+              </div>
+              <p class="work-summary">Первая часть автобиографической трилогии «Под чужим небом» о молодых болгарских эмигрантах — «немили-недраги» («изгнанных-непрошеных»), переживающих нищету, тоску по родине и политическое разочарование в брейловском «сорном озере» Дуная.</p>
+            </li>
+            <li class="work-item" id="work-vazov-epopeya">
+              <div class="work-row">
+                <span class="work-code">BG-01.06</span>
+                <a class="work-link" href="./works/vazov-epopeya.html">Эпопея забытых</a>
+                <span class="work-meta">1881–1883 · Цикл од</span>
+              </div>
+              <p class="work-summary">Цикл из 12 од, написанных Вазовым в Пловдиве в 1881–1883 годах и посвящённых героям и святым болгарской истории — Левскому, Паисию, Каблешкову, Бенковскому, Раковскому, Карадже, братьям Миладиновы и ополченцам Шипки.</p>
+            </li>
+            <li class="work-item" id="work-vazov-pod-igoto">
+              <div class="work-row">
+                <span class="work-code">BG-01.07</span>
+                <a class="work-link" href="./works/vazov-pod-igoto.html">Под игом</a>
+                <span class="work-meta">1888 · Роман</span>
+              </div>
+              <p class="work-summary">Роман о подготовке и подавлении Апрельского восстания 1876 года в селе Бяла-Черква; написан в 1887–1888 годах в одесской ссылке и считается первым оригинальным болгарским романом (отдельная книга вышла в 1894 году).</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="bg-silver-age">
+      <div class="section-header">
+        <p class="section-kicker">Раздел II · 1897–1911 годы</p>
+        <h2 class="section-title">Серебряный век болгарской поэзии</h2>
+        <p class="section-desc">Поэты журнала «Мисъл»: символистская лирика Пенчо Славейкова и Пейо Яворова, соединившая фольклорную традицию Балкана с модернистской образностью.</p>
+      </div>
+      <div class="authors-grid">
+
+        <article class="author-card" id="author-slaveykov">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Пенчо Славейков</h3>
+              <p class="author-role">Поэт-символист и критик, редактор журнала «Мысль» («Мисъл») · <span class="tabular">1866–1912</span></p>
+            </div>
+            <span class="author-count">3 произв.</span>
+          </header>
+          <p class="author-bio">Родился 27 апреля 1866 года в Трявне в семье поэта Петко Славейкова; был свидетелем сожжения Стара-Загоры в 1877 году, что легло в основу поэмы «Кървава песен». Редактировал журнал «Мисъл», в 1912 году был выдвинут на Нобелевскую премию, умер 28 мая 1912 года в Брунате (Италия).</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-slaveykov-baladi">
+              <div class="work-row">
+                <span class="work-code">BG-02.01</span>
+                <a class="work-link" href="./works/slaveykov-baladi.html">Болгарские балады</a>
+                <span class="work-meta">1897 · Сборник стихов</span>
+              </div>
+              <p class="work-summary">Сборник зрелой лирики Славейкова, в котором фольклорная балладная стихия соединяется с модернистской образностью и мотивами народной жизни и предания.</p>
+            </li>
+            <li class="work-item" id="work-slaveykov-san">
+              <div class="work-row">
+                <span class="work-code">BG-02.02</span>
+                <a class="work-link" href="./works/slaveykov-san.html">Сон о счастье</a>
+                <span class="work-meta">1906 · Сборник стихов (цикл лирических миниатюр)</span>
+              </div>
+              <p class="work-summary">Цикл из 93 лирических миниатюр, печатавшихся первоначально в журнале «Мисъл» и изданных отдельной книгой в 1906 году; лирический герой идёт мифическим «путём к счастью» среди эфемерных мечтаний и возвращается к земле.</p>
+            </li>
+            <li class="work-item" id="work-slaveykov-krvava">
+              <div class="work-row">
+                <span class="work-code">BG-02.03</span>
+                <a class="work-link" href="./works/slaveykov-krvava.html">Кровавая песнь</a>
+                <span class="work-meta">1911–1912 · Поэма</span>
+              </div>
+              <p class="work-summary">Большая историческая поэма о болгарах-беженцах («бегълци») во время русско-турецкой войны 1877–1878 годов, навеянная детскими впечатлениями поэта от сожжения Стара-Загоры; осталась незавершённой из-за смерти автора.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-yavorov">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Пейо Яворов</h3>
+              <p class="author-role">Поэт-символист, драматург и деятель болгарского революционного движения в Македонии · <span class="tabular">1878–1914</span></p>
+            </div>
+            <span class="author-count">3 произв.</span>
+          </header>
+          <p class="author-bio">Родился в Чирпане; сотрудничал и редактировал журнал «Мисъл» вместе с Пенчо Славейковым и Кръстьо Кръстевым, был драматургом Народного театра и участником ВМОРО. После трагической гибели жены Лоры Каравеловой и обвинений, обрушившихся на него, в 1914 году покончил с собой в Софии.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-yavorov-osudena-dusha">
+              <div class="work-row">
+                <span class="work-code">BG-02.04</span>
+                <a class="work-link" href="./works/yavorov-osudena-dusha.html">Осуждённая душа</a>
+                <span class="work-meta">1901 · Стихотворение</span>
+              </div>
+              <p class="work-summary">Одно из программных символистских стихотворений Яворова о душе, осуждённой на вечное одиночество, — лирический монолог, обнажающий тоску и отверженность модернистского героя.</p>
+            </li>
+            <li class="work-item" id="work-yavorov-mezhdinna">
+              <div class="work-row">
+                <span class="work-code">BG-02.05</span>
+                <a class="work-link" href="./works/yavorov-mezhdinna.html">Промежуточная станция</a>
+                <span class="work-meta">1904 · Стихотворение</span>
+              </div>
+              <p class="work-summary">Стихотворение о бессонной «промежуточной станции» между мечтой и реальностью, в поздней редакции вошедшее в итоговую книгу поэта «Подир сенките на облаците» под названием «Депресия».</p>
+            </li>
+            <li class="work-item" id="work-yavorov-pirin">
+              <div class="work-row">
+                <span class="work-code">BG-02.06</span>
+                <a class="work-link" href="./works/yavorov-pirin.html">Легенда о Пирине</a>
+                <span class="work-meta">1911 · Поэма</span>
+              </div>
+              <p class="work-summary">Стихотворная легенда о горце, спустившемся с суровой горы Пирин в долину: просторной и мягкой равнине герой предпочитает родные скалы, — поэма о неразрывной связи человека с родным краем.</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="bg-modernism">
+      <div class="section-header">
+        <p class="section-kicker">Раздел III · 1920–1940 годы</p>
+        <h2 class="section-title">Модернизм, символизм и экспрессионизм</h2>
+        <p class="section-desc">Послевоенное поколение: экспрессионистская поэма Гео Милева, «вечная и святая» лирика Элисаветы Багряны, предметная философская лирика Атанаса Далчева и «Моторные песни» Николая Вапцарова.</p>
+      </div>
+      <div class="authors-grid">
+
+        <article class="author-card" id="author-milev">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Гео Милев</h3>
+              <p class="author-role">Поэт и публицист, теоретик болгарского экспрессионизма · <span class="tabular">1895–1925</span></p>
+            </div>
+            <span class="author-count">2 произв.</span>
+          </header>
+          <p class="author-bio">Настоящее имя — Георги Милев Касабов; учился философии в Лейпциге, в 1917 году тяжело ранен на фронте и потерял правый глаз. Издавал авангардные журналы «Везни» (1919–1922) и «Пламък»; за поэму «Сентябрь» в мае 1925 года осуждён на год тюрьмы и на следующий день после приговора забран полицией и убит без следа.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-milev-septemvri">
+              <div class="work-row">
+                <span class="work-code">BG-03.01</span>
+                <a class="work-link" href="./works/milev-septemvri.html">Сентябрь</a>
+                <span class="work-meta">1924 · Поэма</span>
+              </div>
+              <p class="work-summary">Поэма о подавленном Септемврийском восстании 1923 года, построенная как страстная защитная речь раненого повстанца; напечатана в 1924 году в журнале «Пламък», тираж был конфискован, а автор приговорён к году тюрьмы.</p>
+            </li>
+            <li class="work-item" id="work-milev-zhestokiy-prasten">
+              <div class="work-row">
+                <span class="work-code">BG-03.02</span>
+                <a class="work-link" href="./works/milev-zhestokiy-prasten.html">Жестокий перстень</a>
+                <span class="work-meta">1920 · Сборник стихов</span>
+              </div>
+              <p class="work-summary">Первый стихотворный сборник Гео Милева (1920) — символистски-экспрессионистическая лирика о «жестоком перстне» судьбы, ночи как вечной пирамиде, цене творчества и бунте духа; в русских источниках сборник датируется 1920 годом.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-bagryana">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Елисавета Багряна</h3>
+              <p class="author-role">Поэтесса, классик болгарской поэзии XX века · <span class="tabular">1893–1991</span></p>
+            </div>
+            <span class="author-count">2 произв.</span>
+          </header>
+          <p class="author-bio">Настоящее имя — Елисавета Любомирова Белчева; училась славянской филологии в Софийском университете (1911–1915). Трижды (в 1943–1945 годах) выдвигалась на Нобелевскую премию по литературе; её стихи переведены более чем на двадцать языков.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-bagryana-vechnata">
+              <div class="work-row">
+                <span class="work-code">BG-03.03</span>
+                <a class="work-link" href="./works/bagryana-vechnata.html">Вечная и святая</a>
+                <span class="work-meta">1927 · Сборник стихов</span>
+              </div>
+              <p class="work-summary">Дебютный сборник Багряны (1927), сразу сделавший её первой женщиной-поэтом Болгарии: циклы о вечном и святом в женщине — материнстве, любви, жертвенности («Вечната», «Святата», «Послушница»), народных образах и Бретани; открывается стихотворением «Дни мои».</p>
+            </li>
+            <li class="work-item" id="work-bagryana-turmalinovo">
+              <div class="work-row">
+                <span class="work-code">BG-03.04</span>
+                <a class="work-link" href="./works/bagryana-turmalinovo.html">Звезда моряка</a>
+                <span class="work-meta">1931 · Сборник стихов</span>
+              </div>
+              <p class="work-summary">Второй сборник Багряны (первое издание 1931 года; в ряде русских источников указывается 1932-й) — лирика странствий по «разным берегам» (Париж, Венеция, Черноморье) и тревоги человека перед миром машин и бетона; сборник открывается стихотворением «SOS».</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-dalchev">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Атанас Далчев</h3>
+              <p class="author-role">Поэт и переводчик, мастер философской «предметной» лирики · <span class="tabular">1904–1978</span></p>
+            </div>
+            <span class="author-count">2 произв.</span>
+          </header>
+          <p class="author-bio">Родился в Солуни (Салоники), учился философии в Софийском университете, затем в Риме и Сорбонне; входил в литературный кружок «Стрелец». После 1944 года годами почти не писал, зарабатывая переводами (Гёльдерлин, Ортега-и-Гассет, Бальзак, Чехов); в 1972 году удостоен премии Хердера Венского университета.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-dalchev-prozorets">
+              <div class="work-row">
+                <span class="work-code">BG-03.05</span>
+                <a class="work-link" href="./works/dalchev-prozorets.html">Окно</a>
+                <span class="work-meta">1926 · Сборник стихов</span>
+              </div>
+              <p class="work-summary">Первый сборник Далчева (издан кружком «Стрелец» и посвящён Константину Гълъбову): 22 коротких стихотворения 1923–1926 годов о «предметном» мире — окне, двери, комнате, больнице, снеге, — где вещь становится метафорой человеческой судьбы.</p>
+            </li>
+            <li class="work-item" id="work-dalchev-panairi">
+              <div class="work-row">
+                <span class="work-code">BG-03.06</span>
+                <a class="work-link" href="./works/dalchev-panairi.html">Париж</a>
+                <span class="work-meta">1930 · Сборник стихов</span>
+              </div>
+              <p class="work-summary">Третий сборник Далчева (1930), написанный в годы учёбы в Сорбонне (1928–1929): камерная парижская лирика — комнатка на Avenue du Maine, снег, вокзал, грузчики и разнощики рекламы, увиденные с горькой отстранённостью.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-vaptsarov">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Никола Вапцаров</h3>
+              <p class="author-role">Поэт и революционер-антифашист · <span class="tabular">1909–1942</span></p>
+            </div>
+            <span class="author-count">1 произв.</span>
+          </header>
+          <p class="author-bio">Окончил морское машинное училище в Варне (1932), служил матросом, работал техником и кочегаром в Софии; член Болгарской коммунистической партии, участник антифашистского подполья. Арестован 4 марта 1942 года и расстрелян в Софии 23 июля 1942 года; в 1952 году посмертно удостоен Международной премии Мира.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-vaptsarov-motorni">
+              <div class="work-row">
+                <span class="work-code">BG-03.07</span>
+                <a class="work-link" href="./works/vaptsarov-motorni.html">Моторные песни</a>
+                <span class="work-meta">1940 · Сборник стихов</span>
+              </div>
+              <p class="work-summary">Единственный прижизненный сборник Вапцарова (1940, тираж 1500 экз., подписан псевдонимом Никола Йонков): индустриальная и революционная лирика рабочего-машиниста, разделённая на циклы «Песни за човека» и «Песни за родината»; включает стихотворения «Вяра», «Пролет в завода», «Песен за човека» и написанное накануне казни восьмистишие «Прощално».</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="bg-prose">
+      <div class="section-header">
+        <p class="section-kicker">Раздел IV · 1926–1967 годы</p>
+        <h2 class="section-title">Классическая проза XX века</h2>
+        <p class="section-desc">Мастера болгарской прозы: старопланинские легенды Йордана Йовкова, психологический роман Димитра Димова, повести Эмилияна Станева и родопские рассказы Николая Хайтова.</p>
+      </div>
+      <div class="authors-grid">
+
+        <article class="author-card" id="author-yovkov">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Йордан Йовков</h3>
+              <p class="author-role">Классик болгарской прозы, мастер короткого рассказа и драматург. · <span class="tabular">1880–1937</span></p>
+            </div>
+            <span class="author-count">2 произв.</span>
+          </header>
+          <p class="author-bio">Болгарский писатель (родился 9 ноября 1880 г. в селе Жеравна, умер 15 октября 1937 г. в Пловдиве), один из классиков болгарской литературы XX века; его рассказы воссоздают традиционный быт и культуру. Автор сборников «Последна радост» (1926) и «Старопланински легенди» (1927), а также пьес «Албена» (1930) и «Боряна» (1932).</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-yovkov-mechtateli">
+              <div class="work-row">
+                <span class="work-code">BG-04.01</span>
+                <a class="work-link" href="./works/yovkov-mechtateli.html">Мечтатель</a>
+                <span class="work-meta">н/д · Рассказ</span>
+              </div>
+              <p class="work-summary">Рассказ о начальнике почтовой станции Боянове — тихом мечтателе, чья размеренная холостяцкая жизнь и застенчивая надежда на счастье остаются в рамке однообразных дней; входит в сборник «Песента на колелетата» и в русское издание «Старопланинские легенды» под названием «Мечтатель».</p>
+            </li>
+            <li class="work-item" id="work-yovkov-legendi">
+              <div class="work-row">
+                <span class="work-code">BG-04.02</span>
+                <a class="work-link" href="./works/yovkov-legendi.html">Старопланинские легенды</a>
+                <span class="work-meta">1927 · Сборник рассказов</span>
+              </div>
+              <p class="work-summary">Сборник из десяти рассказов-легенд о хайдутах и горцах Балкана («Шибил», «Кошута», «Индже», «Най-вярната стража» и другие), по мотивам которых сняты несколько фильмов, в том числе «Най-вярната стража» (1929) и «Чума» (2023).</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-dimov-d">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Димитр Димов</h3>
+              <p class="author-role">Писатель, драматург и учёный-ветеринар. · <span class="tabular">1909–1966</span></p>
+            </div>
+            <span class="author-count">2 произв.</span>
+          </header>
+          <p class="author-bio">Болгарский писатель и драматург (родился 25 июня 1909 г. в Ловече, умер 1 апреля 1966 г. в Бухаресте), по профессии ветеринарный врач и профессор анатомии позвоночных. Автор романов «Поручик Бенц» (1938), «Осуждённые души» (1945) и «Тютюн» (1951), а также пьесы «Дамата с очилата».</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-dimov-d-osudeni">
+              <div class="work-row">
+                <span class="work-code">BG-04.03</span>
+                <a class="work-link" href="./works/dimov-d-osudeni.html">Осуждённые души</a>
+                <span class="work-meta">1945 · Роман</span>
+              </div>
+              <p class="work-summary">Роман, действие которого разворачивается в Испании накануне и во время Гражданской войны: англичанка Фани Хорн, зависимая от морфия, влюбляется в иезуита Рикардо Эредиа и находит себя, организовав передвижной госпиталь во время эпидемии тифа; роман получил государственную награду и экранизирован Вулко Радевым (1975).</p>
+            </li>
+            <li class="work-item" id="work-dimov-d-tyutyun">
+              <div class="work-row">
+                <span class="work-code">BG-04.04</span>
+                <a class="work-link" href="./works/dimov-d-tyutyun.html">Табак</a>
+                <span class="work-meta">1951 · Роман</span>
+              </div>
+              <p class="work-summary">Роман завершён и впервые издан в 1951 году; по политическим причинам он был дважды переработан (вторая редакция вышла в 1954 году), в первоначальном виде восстановлен лишь в 1992 году. Впервые на русский язык переведён в 1956 году под названием «Табак», экранизирован в 1961 году.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-stanev">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Эмилиян Станев</h3>
+              <p class="author-role">Классик болгарской прозы, автор историко-философских романов и повестей о природе. · <span class="tabular">1907–1979</span></p>
+            </div>
+            <span class="author-count">2 произв.</span>
+          </header>
+          <p class="author-bio">Болгарский писатель (родился 28 февраля 1907 г. в Велико-Тырново, умер 15 марта 1979 г. в Софии), литературный псевдоним Никола Стоянова Станева. Автор повести «Крадецът на праскови» (1948), романа «Иван Кондарев» и историко-философских романов («Легенда за Сибин, преславския княз», 1968; «Антихрист», 1970); в 1979 году удостоен премии им. Х. К. Андерсена.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-stanev-kondarev">
+              <div class="work-row">
+                <span class="work-code">BG-04.05</span>
+                <a class="work-link" href="./works/stanev-kondarev.html">Иван Кондарев</a>
+                <span class="work-meta">1958 · Роман</span>
+              </div>
+              <p class="work-summary">Роман над которым автор работал 14 лет: действие разворачивается в маленьком провинциальном городке между «одним июньским послеобедом 1922 года» и концом сентября 1923-го, на фоне Сентябрьского восстания 1923 года, которое служит лишь фоном для исследования психологии людей; первые две части вышли в 1958 году, третья — в 1962-м, полное издание — в 1964-м; экранизирован в 1974 году.</p>
+            </li>
+            <li class="work-item" id="work-stanev-praskovi">
+              <div class="work-row">
+                <span class="work-code">BG-04.06</span>
+                <a class="work-link" href="./works/stanev-praskovi.html">Вор персиков</a>
+                <span class="work-meta">1948 · Повесть</span>
+              </div>
+              <p class="work-summary">Повесть, впервые напечатанная в 1948 году вместе с «В тиха вечер»: история, в которой время войны, скорби и бесчеловечности противопоставлено стремлению к свободе, чистой любви и счастью, воплощённому в образе Элисаветы; экранизирована.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="author-card" id="author-haitov">
+          <header class="author-header">
+            <div>
+              <h3 class="author-name">Николай Хайтов</h3>
+              <p class="author-role">Писатель и драматург, классик родопской прозы. · <span class="tabular">1919–2002</span></p>
+            </div>
+            <span class="author-count">1 произв.</span>
+          </header>
+          <p class="author-bio">Болгарский писатель, драматург и публицист (родился 15 сентября 1919 г. в селе Яврово, умер 30 июня 2002 г. в Софии); по образованию лесовод, работал инженером лесного хозяйства. Автор «Диви разкази» (1967), переведённых на 28 языков, в 1993–1999 годах — председатель Союза болгарских писателей.</p>
+          <ul class="works-list">
+            <li class="work-item" id="work-haitov-divi">
+              <div class="work-row">
+                <span class="work-code">BG-04.07</span>
+                <a class="work-link" href="./works/haitov-divi.html">Дикие рассказы</a>
+                <span class="work-meta">1967 · Сборник рассказов</span>
+              </div>
+              <p class="work-summary">Сборник аутентичных рассказов о быте и нравах родопских горцев (во втором издании 1969 года — 17 рассказов: «Мъжки времена», «Дервишово семе», «Засукан свят», «Сватба» и другие); выдержал более 10 изданий, переведён на 28 языков, многие рассказы экранизированы, в том числе «Козият рог» (1972).</p>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="container site-footer">
+    <div>Untold Archive · Болгарская литература (BG)</div>
+    <div>Тексты и даты сверены по открытым источникам: chitanka.info, bg.wikipedia.org</div>
+  </footer>
+</body>
+</html>
